@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daRipassare, giorno, valuta, type Scheda } from '../src/review';
+import { daRipassare, diRegione, giorno, valuta, type Scheda } from '../src/review';
 
 const oggi = new Date(2026, 11, 30);
 const scheda = (extra: Partial<Scheda> = {}): Scheda => ({
@@ -13,6 +13,11 @@ describe('ripasso', () => {
   });
   it('non saputa: ricomincia e resta per oggi', () => {
     expect(valuta(scheda({ livello: 4 }), false, oggi)).toMatchObject({ livello: 0, scadenza: '2026-12-30' });
+  });
+  it('filtra per regione; senza filtro restano tutte, anche quelle senza regione', () => {
+    const lista = [scheda({ id: 'v', regione: 'Veneto' }), scheda({ id: 's', regione: 'Sicilia' }), scheda({ id: 'n' })];
+    expect(diRegione(lista, 'Veneto').map((s) => s.id)).toEqual(['v']);
+    expect(diRegione(lista, '')).toHaveLength(3);
   });
   it('il livello non supera il massimo', () => {
     expect(valuta(scheda({ livello: 5 }), true, oggi).livello).toBe(5);

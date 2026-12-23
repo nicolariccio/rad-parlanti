@@ -1,5 +1,5 @@
 import './style.css';
-import { daRipassare, giorno, valuta, type Scheda } from './review';
+import { REGIONI, daRipassare, diRegione, giorno, valuta, type Scheda } from './review';
 import * as store from './store';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -14,6 +14,11 @@ function mostraErrore(testo: string) {
   $('errore').hidden = !testo;
 }
 
+const filtro = $<HTMLSelectElement>('filtro');
+for (const menu of [filtro, document.querySelector<HTMLSelectElement>('[name=regione]')!]) {
+  menu.append(...REGIONI.map((r) => new Option(r)));
+}
+
 // ---- Ripasso ----
 
 function mostraCarta() {
@@ -24,16 +29,18 @@ function mostraCarta() {
 
   const s = coda[0];
   $('carta').hidden = !s;
-  $('ancora').hidden = !!s || schede.length === 0;
+  $('ancora').hidden = !!s || diRegione(schede, filtro.value).length === 0;
   if (!s) {
-    $('stato').textContent = schede.length
+    $('stato').textContent = diRegione(schede, filtro.value).length
       ? 'Per oggi hai finito.'
-      : 'Non hai ancora schede: aggiungi la prima parola qui sotto.';
+      : filtro.value
+        ? 'Non hai ancora schede per questa regione.'
+        : 'Non hai ancora schede: aggiungi la prima parola qui sotto.';
     return;
   }
   $('stato').textContent = `Da ripassare: ${coda.length}`;
   $('parola').textContent = s.parola;
-  $('chi').textContent = s.parlante ? `Detto da ${s.parlante}` : '';
+  $('chi').textContent = [s.paese, s.regione, s.parlante && `detto da ${s.parlante}`].filter(Boolean).join(' · ');
   $('significato').textContent = s.significato;
   $('significato').hidden = true;
   $('voto').hidden = true;
@@ -76,7 +83,11 @@ $('mostra').onclick = () => {
 $('si').onclick = () => rispondi(true);
 $('no').onclick = () => rispondi(false);
 $('ancora').onclick = () => {
-  coda = [...schede];
+  coda = [...diRegione(schede, filtro.value)];
+  mostraCarta();
+};
+filtro.onchange = () => {
+  coda = daRipassare(diRegione(schede, filtro.value), new Date());
   mostraCarta();
 };
 
@@ -88,7 +99,7 @@ function mostraElenco() {
     ...schede.map((s) => {
       const li = document.createElement('li');
       const testo = document.createElement('span');
-      testo.textContent = `${s.parola} — ${s.significato}`;
+      testo.textContent = `${s.parola} — ${s.significato}${s.regione ? ` (${s.regione})` : ''}`;
       const via = document.createElement('button');
       via.type = 'button';
       via.textContent = 'Elimina';
@@ -161,6 +172,8 @@ modulo.onsubmit = async (e) => {
     parola: campo('parola'),
     significato: campo('significato'),
     parlante: campo('parlante'),
+    regione: campo('regione'),
+    paese: campo('paese'),
     audio,
     livello: 0,
     scadenza: giorno(new Date()),
@@ -171,14 +184,15 @@ modulo.onsubmit = async (e) => {
     return mostraErrore('Non sono riuscito a salvare. Lo spazio sul dispositivo potrebbe essere pieno.');
   }
   schede.push(s);
-  coda.push(s);
+  const visibile = diRegione([s], filtro.value).length > 0;
+  if (visibile) coda.push(s);
   modulo.reset();
   usaAudio(undefined);
   $('registra').textContent = '● Registra';
   mostraErrore('');
   mostraElenco();
   // Non cambiare la carta che l'utente sta guardando.
-  if (coda.length === 1) mostraCarta();
+  if (coda.length <= 1) mostraCarta();
   else $('stato').textContent = `Da ripassare: ${coda.length}`;
 };
 

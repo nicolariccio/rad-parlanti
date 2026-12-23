@@ -11,6 +11,7 @@
       <p id="errore" role="alert" hidden></p>
 
       <section id="ripasso" aria-live="polite">
+        <label>Regione <select id="filtro"><option value="">Tutte</option></select></label>
         <p id="stato"></p>
         <div id="carta" hidden>
           <p id="parola"></p>
@@ -31,6 +32,8 @@
         <form id="modulo">
           <label>In dialetto <input name="parola" required /></label>
           <label>Significato in italiano <textarea name="significato" rows="2" required></textarea></label>
+          <label>Regione <select name="regione" required><option value="">Scegli…</option></select></label>
+          <label>Paese o città (facoltativo) <input name="paese" /></label>
           <label>Chi parla (facoltativo) <input name="parlante" /></label>
           <fieldset>
             <legend>Voce (facoltativa)</legend>

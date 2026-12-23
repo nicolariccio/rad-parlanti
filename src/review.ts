@@ -1,10 +1,18 @@
 // Ripetizione a intervalli (sistema di Leitner): logica pura, senza interfaccia.
 
+export const REGIONI = [
+  'Abruzzo', 'Basilicata', 'Calabria', 'Campania', 'Emilia-Romagna', 'Friuli-Venezia Giulia', 'Lazio',
+  'Liguria', 'Lombardia', 'Marche', 'Molise', 'Piemonte', 'Puglia', 'Sardegna', 'Sicilia', 'Toscana',
+  'Trentino-Alto Adige', 'Umbria', 'Valle d’Aosta', 'Veneto',
+];
+
 export interface Scheda {
   id: string;
   parola: string;
   significato: string;
   parlante: string;
+  regione?: string;
+  paese?: string;
   audio?: Blob;
   livello: number; // 0 = da imparare
   scadenza: string; // AAAA-MM-GG, primo giorno in cui va ripassata
@@ -17,6 +25,11 @@ export const INTERVALLI = [0, 1, 3, 7, 14, 30];
 export function giorno(d: Date): string {
   const due = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${due(d.getMonth() + 1)}-${due(d.getDate())}`;
+}
+
+/** Schede di una regione; con stringa vuota, tutte. */
+export function diRegione(schede: Scheda[], regione: string): Scheda[] {
+  return regione ? schede.filter((s) => s.regione === regione) : schede;
 }
 
 export function daRipassare(schede: Scheda[], oggi: Date): Scheda[] {

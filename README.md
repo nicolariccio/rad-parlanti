@@ -1,6 +1,6 @@
 # Detto
 
-Ripasso di parole e modi di dire in dialetto, con la voce di chi li parla.
+Ripasso di parole e modi di dire dei dialetti di tutta Italia, con la voce di chi li parla.
 
 Scelta tecnica: web app in TypeScript e Vite, senza server. Gira nel browser di telefono e computer;
 schede e audio restano sul dispositivo (IndexedDB).
@@ -21,8 +21,8 @@ non concede il microfono (serve https): puoi comunque scegliere un file audio.
 
 ## Uso
 
-1. **Aggiungi** una parola: testo, significato, chi parla e la voce (registrata o da file).
-2. **Ripassa:** ascolta, pensa al significato, scoprilo e di' se lo sapevi.
+1. **Aggiungi** una parola: testo, significato, regione, paese, chi parla e la voce (registrata o da file).
+2. **Ripassa:** scegli una regione o tutte, ascolta, pensa al significato, scoprilo e di' se lo sapevi.
 
 Le schede sapute tornano dopo 1, 3, 7, 14 e 30 giorni. Quelle sbagliate tornano subito.
 

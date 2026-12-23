@@ -17,6 +17,7 @@ main { max-width: 32rem; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem
 h1 { margin: 0; color: var(--accento); }
 p { margin: 0; }
 section, details { background: var(--carta); border-radius: 1rem; padding: 1rem; }
+#ripasso { display: grid; gap: .75rem; }
 #carta { display: grid; gap: .75rem; text-align: center; }
 #parola { font-size: 2rem; font-weight: 700; overflow-wrap: anywhere; }
 #significato { font-size: 1.25rem; }
@@ -24,8 +25,11 @@ summary { cursor: pointer; font-weight: 600; min-height: 2rem; }
 form, label { display: grid; gap: .5rem; }
 form { margin-top: .75rem; gap: 1rem; }
 fieldset { display: grid; gap: .5rem; border: 1px solid #8886; border-radius: .5rem; min-width: 0; }
-input, textarea, button { font: inherit; color: inherit; max-width: 100%; }
-input, textarea { background: transparent; border: 1px solid #8888; border-radius: .5rem; padding: .5rem; }
+input, textarea, select, button { font: inherit; color: inherit; max-width: 100%; }
+select { background: var(--carta); }
+input, textarea, select { min-height: 2.75rem; }
+input, textarea, select { border: 1px solid #8888; border-radius: .5rem; padding: .5rem; }
+input, textarea { background: transparent; }
 button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--accento); border-radius: .5rem; background: transparent; cursor: pointer; }
 button.primario { background: var(--accento); color: var(--su-accento); }
 button:disabled { opacity: .5; }

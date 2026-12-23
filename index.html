@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detto · ripasso in dialetto</title>
+  </head>
+  <body>
+    <main>
+      <h1>Detto</h1>
+      <p id="errore" role="alert" hidden></p>
+
+      <section id="ripasso" aria-live="polite">
+        <p id="stato"></p>
+        <div id="carta" hidden>
+          <p id="parola"></p>
+          <p id="chi"></p>
+          <button id="ascolta" type="button">▶ Ascolta</button>
+          <p id="significato" hidden></p>
+          <button id="mostra" type="button" class="primario">Mostra il significato</button>
+          <div id="voto" class="riga" hidden>
+            <button id="no" type="button">Non la sapevo</button>
+            <button id="si" type="button" class="primario">La sapevo</button>
+          </div>
+        </div>
+        <button id="ancora" type="button" hidden>Ripassa tutte</button>
+      </section>
+
+      <details id="nuova">
+        <summary>Aggiungi una parola o un detto</summary>
+        <form id="modulo">
+          <label>In dialetto <input name="parola" required /></label>
+          <label>Significato in italiano <textarea name="significato" rows="2" required></textarea></label>
+          <label>Chi parla (facoltativo) <input name="parlante" /></label>
+          <fieldset>
+            <legend>Voce (facoltativa)</legend>
+            <button id="registra" type="button">● Registra</button>
+            <label>oppure scegli un file audio <input id="file" type="file" accept="audio/*" /></label>
+            <audio id="anteprima" controls hidden></audio>
+            <p>Registra solo chi è d'accordo.</p>
+          </fieldset>
+          <button id="salva" class="primario">Salva</button>
+        </form>
+      </details>
+
+      <details>
+        <summary>Le tue schede (<span id="conto">0</span>)</summary>
+        <ul id="elenco"></ul>
+      </details>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

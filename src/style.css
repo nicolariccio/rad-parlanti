@@ -1,0 +1,38 @@
+:root {
+  --sfondo: #faf6f0;
+  --carta: #fff;
+  --testo: #2b211b;
+  --accento: #a63d20;
+  --su-accento: #fff;
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --sfondo: #1b1613; --carta: #29221e; --testo: #f3ebe4; --accento: #f08a6a; --su-accento: #1b1613; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--sfondo); color: var(--testo); line-height: 1.5; }
+main { max-width: 32rem; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; }
+h1 { margin: 0; color: var(--accento); }
+p { margin: 0; }
+section, details { background: var(--carta); border-radius: 1rem; padding: 1rem; }
+#carta { display: grid; gap: .75rem; text-align: center; }
+#parola { font-size: 2rem; font-weight: 700; overflow-wrap: anywhere; }
+#significato { font-size: 1.25rem; }
+summary { cursor: pointer; font-weight: 600; min-height: 2rem; }
+form, label { display: grid; gap: .5rem; }
+form { margin-top: .75rem; gap: 1rem; }
+fieldset { display: grid; gap: .5rem; border: 1px solid #8886; border-radius: .5rem; min-width: 0; }
+input, textarea, button { font: inherit; color: inherit; max-width: 100%; }
+input, textarea { background: transparent; border: 1px solid #8888; border-radius: .5rem; padding: .5rem; }
+button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--accento); border-radius: .5rem; background: transparent; cursor: pointer; }
+button.primario { background: var(--accento); color: var(--su-accento); }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
+audio { width: 100%; }
+.riga { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .5rem 0; border-top: 1px solid #8884; }
+li span { min-width: 0; overflow-wrap: anywhere; }
+#errore { border: 2px solid var(--accento); border-radius: .5rem; padding: .75rem; }
